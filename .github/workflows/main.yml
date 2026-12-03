@@ -1,0 +1,20 @@
+name: My First GitHub Actions Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Print welcome message
+        run: echo "Hello! My first GitHub Actions pipeline is running successfully."
+
+      - name: Display Python version
+        run: python --version

@@ -1,0 +1,33 @@
+name: Cleanup Practice
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create 5 test images
+        run: |
+          for i in 1 2 3 4 5; do
+            printf "FROM alpine:3.19\nRUN echo build $i\n" > Dockerfile.test
+            docker build -t myapp:v$i -f Dockerfile.test .
+          done
+          docker images myapp
+
+      - name: Dry run
+        run: |
+          chmod +x cleanup.sh
+          ./cleanup.sh -n myapp
+
+      - name: Real cleanup
+        run: ./cleanup.sh myapp
+
+      - name: Show remaining images
+        run: docker images myapp

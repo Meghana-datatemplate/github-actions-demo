@@ -14,7 +14,7 @@ jobs:
 
       - name: Check secret
         env:
-          MY_SECRET: ${{ secrets.MY_SECRET }}
+          MY_SECRET: ${{ secrets.MY_SECRET1 }}
         run: |
           if [ -z "$MY_SECRET" ]; then
             echo "ERROR: secret is empty"
